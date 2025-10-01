@@ -1,0 +1,258 @@
+/* Reset de márgenes, paddings y box-sizing para todos los elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilo general del body: fuente, fondo y color de texto */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #555;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+/* Contenedor principal centrado y con bordes redondeados */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Encabezado: fondo gris, texto centrado y color blanco */
+.header {
+    background: gray;
+    padding: 30px;
+    text-align: center;
+    color: white;
+}
+
+/* Título principal del encabezado */
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Subtítulo del encabezado */
+.header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Layout principal: dos columnas (controles y visualización) */
+.main-content {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    padding: 30px;
+}
+
+/* Panel de controles de la simulación */
+.controls {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 15px;
+    height: fit-content;
+    border: solid #111 1px
+}
+
+/* Título de la sección de controles */
+.controls h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+/* Grupo de inputs (cada parámetro) */
+.input-group {
+    margin-bottom: 20px;
+}
+
+/* Etiquetas de los inputs */
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #34495e;
+}
+
+/* Inputs y selects de los parámetros */
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+/* Efecto al enfocar los inputs */
+.input-group input:focus, 
+.input-group select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Botones de controles (Iniciar y Resetear) */
+.controls-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Estilo general de los botones */
+.controls-buttons button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+/* Botón principal (Iniciar/Pausar) */
+.btn-primary {
+    background: #2ecc71;
+    color: white;
+}
+
+/* Botón secundario (Resetear) */
+.btn-secondary {
+    background: #7f8c8d;
+    color: white;
+}
+
+/* Botón deshabilitado */
+.controls-buttons button:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Panel de análisis automático */
+.analysis {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    border: solid #111 1px
+}
+
+/* Texto del análisis */
+.analysis p {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #34495e;
+}
+
+/* Panel de visualización: animación y gráficas */
+.visualization {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Paneles de animación y gráficas */
+.animation-panel, .charts-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: solid #111 1px;
+}
+
+/* Títulos de los paneles de animación y gráficas */
+.animation-panel h2, .charts-panel h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+/* Canvas de la animación visual */
+#animationCanvas {
+    width: 100%;
+    border: 2px solid #ecf0f1;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+/* Información de tiempo, posición y velocidad debajo de la animación */
+.time-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #7f8c8d;
+    font-weight: bold;
+}
+
+/* Contenedor de cada gráfica */
+.chart-container {
+    margin-bottom: 30px;
+    position: relative;
+    height: 300px;
+}
+
+/* Título de cada gráfica */
+.chart-container h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* =======================
+   Diseño responsivo
+   ======================= */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .time-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+    
+    .chart-container {
+        height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 10px;
+    }
+    
+    .header {
+        padding: 20px;
+    }
+    
+    .header h1 {
+        font-size: 1.8em;
+    }
+    
+    .main-content {
+        padding: 15px;
+    }
+    
+    .controls, .animation-panel, .charts-panel {
+        padding: 15px;
+    }
+}
